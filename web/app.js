@@ -2,12 +2,12 @@
 //
 // Copyright (C) 2026 uiop <uiop@wasdhjkl.xyz>
 
-import createModule from './baadmff.js';
+import createModule from './aaff.js';
 
 const $ = (id) => document.getElementById(id);
 const log = (s) => { $('log').textContent += s + '\n'; };
 
-// Mirrors enum baadmff_status in src/baadmff.h
+// Mirrors enum aaff_status in src/aaff.h
 const OK = 0, ALREADY = 1;
 const HELP = {
   1: 'This BmGame.u is already fixed. Nothing to do.',
@@ -49,9 +49,9 @@ async function fix(file) {
   }
   m.HEAPU8.set(data, inp);
 
-  const s = m._baadmff_patch(inp, data.length, slots, slots + 4);
+  const s = m._aaff_patch(inp, data.length, slots, slots + 4);
   m._free(inp);
-  log(`status: ${s} (${m.UTF8ToString(m._baadmff_strerror(s))})`);
+  log(`status: ${s} (${m.UTF8ToString(m._aaff_strerror(s))})`);
 
   if (s === OK) {
     // HEAP* views are replaced on memory growth, read them after the call

@@ -4,8 +4,8 @@
  * Copyright (C) 2026 uiop <uiop@wasdhjkl.xyz>
  */
 
-#ifndef BAADMFF_DEBUG_H
-#define BAADMFF_DEBUG_H
+#ifndef AAFF_DEBUG_H
+#define AAFF_DEBUG_H
 
 #include <errno.h>
 #include <stdio.h>
@@ -43,4 +43,4 @@
 
 #endif // NDEBUG
 
-#endif // BAADMFF_DEBUG_H
+#endif // AAFF_DEBUG_H

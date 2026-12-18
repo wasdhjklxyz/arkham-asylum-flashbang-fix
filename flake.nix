@@ -3,36 +3,54 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     systems.url = "github:nix-systems/default";
   };
-  outputs = { self, nixpkgs, systems }:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      systems,
+    }:
     let
       eachSystem = nixpkgs.lib.genAttrs (import systems);
-    in {
-      packages = eachSystem (system:
+    in
+    {
+      packages = eachSystem (
+        system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-        in {
+        in
+        {
           web = pkgs.stdenv.mkDerivation {
-            name = "baadmff-web";
+            name = "aaff-web";
             src = pkgs.lib.cleanSource ./.;
-            nativeBuildInputs = with pkgs; [ emscripten gnumake ];
+            nativeBuildInputs = with pkgs; [
+              emscripten
+              gnumake
+            ];
             buildPhase = ''
               make web
             '';
             installPhase = "cp -r build/web $out";
           };
-        });
+        }
+      );
 
-      devShells = eachSystem (system:
+      devShells = eachSystem (
+        system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-        in {
+        in
+        {
           default = pkgs.mkShell {
-            name = "baadmff";
-            packages = with pkgs; [ gnumake emscripten ];
-            inputsFrom = [];
-            env = {};
-            shellHook = '''';
+            name = "aaff";
+            packages = with pkgs; [
+              gnumake
+              emscripten
+            ];
+            inputsFrom = [ ];
+            env = { };
+            shellHook = "";
           };
-        });
+        }
+      );
     };
 }

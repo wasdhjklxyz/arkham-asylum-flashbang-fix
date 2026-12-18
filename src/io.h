@@ -4,8 +4,8 @@
  * Copyright (C) 2026 uiop <uiop@wasdhjkl.xyz>
  */
 
-#ifndef BAADMFF_IO_H
-#define BAADMFF_IO_H
+#ifndef AAFF_IO_H
+#define AAFF_IO_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -40,4 +40,4 @@ int io_write_file(const char *path, const void *buf, size_t len);
  */
 bool io_exists(const char *path);
 
-#endif // BAADMFF_IO_H
+#endif // AAFF_IO_H

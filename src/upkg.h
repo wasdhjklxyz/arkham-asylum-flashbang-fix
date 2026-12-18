@@ -4,8 +4,8 @@
  * Copyright (C) 2026 uiop <uiop@wasdhjkl.xyz>
  */
 
-#ifndef BAADMFF_UPKG_H
-#define BAADMFF_UPKG_H
+#ifndef AAFF_UPKG_H
+#define AAFF_UPKG_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -85,4 +85,4 @@ upkg_err upkg_decompress(const uint8_t *in, size_t len, const struct upkg *pkg,
  */
 const char *upkg_strerror(upkg_err err);
 
-#endif // BAADMFF_UPKG_H
+#endif // AAFF_UPKG_H

@@ -10,19 +10,19 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "baadmff.h"
+#include "aaff.h"
 #include "debug.h"
 #include "io.h"
 
 #define BAK_SUFFIX ".bak"
 
 #define ERR(fmt, ...)                                                          \
-  fprintf(stderr, "baadmff: " fmt "\n" __VA_OPT__(, ) __VA_ARGS__)
+  fprintf(stderr, "aaff: " fmt "\n" __VA_OPT__(, ) __VA_ARGS__)
 
 int main(int argc, char **argv) {
   if (argc != 2) {
     ERR("usage: %s <path/to/BmGame/CookedPC/BmGame.u>",
-        argc > 0 ? argv[0] : "baadmff");
+        argc > 0 ? argv[0] : "aaff");
     return 1;
   }
   const char *path = argv[1];
@@ -39,14 +39,14 @@ int main(int argc, char **argv) {
   }
 
   size_t buf_len;
-  enum baadmff_status s = baadmff_patch(in.pa, in.len, &buf, &buf_len);
-  if (s == BAADMFF_ALREADY) {
-    printf("baadmff: %s: %s\n", path, baadmff_strerror(s));
+  enum aaff_status s = aaff_patch(in.pa, in.len, &buf, &buf_len);
+  if (s == AAFF_ALREADY) {
+    printf("aaff: %s: %s\n", path, aaff_strerror(s));
     ret = 0;
     goto out;
   }
-  if (s != BAADMFF_OK) {
-    ERR("%s: %s", path, baadmff_strerror(s));
+  if (s != AAFF_OK) {
+    ERR("%s: %s", path, aaff_strerror(s));
     goto out;
   }
 
@@ -72,7 +72,7 @@ int main(int argc, char **argv) {
     ERR("%s: %s", path, strerror(errno));
     goto out;
   }
-  printf("baadmff: patched %s (backup: %s)\n", path, bak);
+  printf("aaff: patched %s (backup: %s)\n", path, bak);
   ret = 0;
 
 out:

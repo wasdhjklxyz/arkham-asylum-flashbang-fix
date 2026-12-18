@@ -1,7 +1,7 @@
 # Batman: Arkham Asylum Flashbang Fix
 
-Toggling detective mode flashbangs you. This removes the flash (which makes the
-game playable imo).
+Toggling detective mode flashbangs you (formerly known as baadmff). This
+removes the flash (which makes the game playable imo).
 
 | Before | After |
 | --- | --- |
@@ -9,7 +9,7 @@ game playable imo).
 
 ## Fix it
 
-**[Open the fixer](https://wasdhjklxyz.github.io/baadmff)**
+**[Open the fixer](https://arkhamasylumflashbangfix.com/)**
 
 1. In Steam, right-click **Batman: Arkham Asylum GOTY Edition** → **Manage** →
    **Browse local files**, then go to **BmGame** → **CookedPC**.
@@ -37,7 +37,7 @@ case is an error message, not a broken game.
 one is stored uncompressed (~100 MB). The game loads both just fine.
 
 **Steam Deck / Linux?** Same steps. Or build the CLI (below) and run
-`./baadmff path/to/BmGame.u`, which keeps a `BmGame.u.bak` for you.
+`./aaff path/to/BmGame.u`, which keeps a `BmGame.u.bak` for you.
 
 **Anything else change?** Scan mode (riddles, beetle things) used
 the same flash, so that's gone too. Nothing else noticed so far. If you spot
@@ -63,7 +63,7 @@ To get there, the fixer:
 
 ```sh
 nix develop
-make release    # ./baadmff, CLI
+make release    # ./aaff, CLI
 make debug      # ASan + UBSan, verbose logs
 make web        # build/web, the site
 ```

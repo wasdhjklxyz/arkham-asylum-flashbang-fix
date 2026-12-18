@@ -1,12 +1,12 @@
 /**
- * baadmff.c - Batman: Arkham Asylum detective mode flashbang fix
+ * aaff.c - Batman: Arkham Asylum detective mode flashbang fix
  *
  * Copyright (C) 2026 uiop <uiop@wasdhjkl.xyz>
  */
 
 #include <stdlib.h>
 
-#include "baadmff.h"
+#include "aaff.h"
 #include "debug.h"
 #include "patch.h"
 #include "upkg.h"
@@ -15,29 +15,29 @@
 #define BMGAME_VERSION 576
 #define BMGAME_LICENSEE 21
 
-static enum baadmff_status from_upkg(upkg_err err, size_t pos) {
+static enum aaff_status from_upkg(upkg_err err, size_t pos) {
   switch (err) {
   case UPKG_OK:
-    return BAADMFF_OK;
+    return AAFF_OK;
   case UPKG_BADARGS:
-    return BAADMFF_BADARGS;
+    return AAFF_BADARGS;
   case UPKG_BADSIG:
-    return BAADMFF_NOTPKG;
+    return AAFF_NOTPKG;
   case UPKG_TRUNC:
-    return pos < 4 ? BAADMFF_NOTPKG : BAADMFF_CORRUPT; // too short for sig
+    return pos < 4 ? AAFF_NOTPKG : AAFF_CORRUPT; // too short for sig
   case UPKG_NOMEM:
-    return BAADMFF_NOMEM;
+    return AAFF_NOMEM;
   case UPKG_UNSUPPORTED:
-    return BAADMFF_WRONGFILE;
+    return AAFF_WRONGFILE;
   default:
-    return BAADMFF_CORRUPT;
+    return AAFF_CORRUPT;
   }
 }
 
-enum baadmff_status baadmff_patch(const uint8_t *in, size_t len, uint8_t **out,
-                                  size_t *out_len) {
+enum aaff_status aaff_patch(const uint8_t *in, size_t len, uint8_t **out,
+                            size_t *out_len) {
   if (!in || !out || !out_len)
-    return BAADMFF_BADARGS;
+    return AAFF_BADARGS;
 
   struct upkg pkg;
   size_t pos = 0;
@@ -62,7 +62,7 @@ enum baadmff_status baadmff_patch(const uint8_t *in, size_t len, uint8_t **out,
   if (pkg.version != BMGAME_VERSION || pkg.licensee_version != BMGAME_LICENSEE) {
     DEBUG("want version %d/%d, got %hu/%hu", BMGAME_VERSION, BMGAME_LICENSEE,
           pkg.version, pkg.licensee_version);
-    return BAADMFF_WRONGFILE;
+    return AAFF_WRONGFILE;
   }
 
   uint8_t *buf;
@@ -74,46 +74,46 @@ enum baadmff_status baadmff_patch(const uint8_t *in, size_t len, uint8_t **out,
   }
   DEBUG("decompressed: %zu -> %zu bytes", len, buf_len);
 
-  enum baadmff_status s;
+  enum aaff_status s;
   switch (patch_apply(buf, buf_len)) {
   case PATCH_OK:
     *out = buf;
     *out_len = buf_len;
-    return BAADMFF_OK;
+    return AAFF_OK;
   case PATCH_ALREADY:
-    s = BAADMFF_ALREADY;
+    s = AAFF_ALREADY;
     break;
   case PATCH_NOTFOUND:
-    s = BAADMFF_WRONGFILE;
+    s = AAFF_WRONGFILE;
     break;
   case PATCH_AMBIGUOUS:
-    s = BAADMFF_AMBIGUOUS;
+    s = AAFF_AMBIGUOUS;
     break;
   default:
-    s = BAADMFF_CORRUPT;
+    s = AAFF_CORRUPT;
     break;
   }
   free(buf);
   return s;
 }
 
-const char *baadmff_strerror(enum baadmff_status s) {
+const char *aaff_strerror(enum aaff_status s) {
   switch (s) {
-  case BAADMFF_OK:
+  case AAFF_OK:
     return "patched";
-  case BAADMFF_ALREADY:
+  case AAFF_ALREADY:
     return "already patched, nothing to do";
-  case BAADMFF_NOTPKG:
+  case AAFF_NOTPKG:
     return "not an Unreal package, pick BmGame.u from BmGame/CookedPC";
-  case BAADMFF_WRONGFILE:
-    return "not the BmGame.u this fix knows (only Steam GOTY is supported)";
-  case BAADMFF_AMBIGUOUS:
+  case AAFF_WRONGFILE:
+    return "not the BmGame.u this fix knows (only Steam GOTY is tested)";
+  case AAFF_AMBIGUOUS:
     return "patch site found more than once (modded file?), refusing to guess";
-  case BAADMFF_CORRUPT:
+  case AAFF_CORRUPT:
     return "BmGame.u looks damaged, verify game files in Steam and retry";
-  case BAADMFF_NOMEM:
+  case AAFF_NOMEM:
     return "out of memory";
-  case BAADMFF_BADARGS:
+  case AAFF_BADARGS:
     return "invalid argument(s)";
   default:
     return "unknown error";

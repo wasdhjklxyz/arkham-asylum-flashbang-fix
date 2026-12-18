@@ -4,8 +4,8 @@
  * Copyright (C) 2026 uiop <uiop@wasdhjkl.xyz>
  */
 
-#ifndef BAADMFF_PATCH_H
-#define BAADMFF_PATCH_H
+#ifndef AAFF_PATCH_H
+#define AAFF_PATCH_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -22,4 +22,4 @@ enum patch_result {
  */
 enum patch_result patch_apply(uint8_t *buf, size_t len);
 
-#endif // BAADMFF_PATCH_H
+#endif // AAFF_PATCH_H

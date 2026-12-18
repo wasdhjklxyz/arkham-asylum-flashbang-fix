@@ -6,8 +6,8 @@
 
 MINILZO := lib/minilzo-2.10
 
-OUT   := baadmff
-CORE  := src/baadmff.c src/upkg.c src/patch.c src/lzo.c
+OUT   := aaff
+CORE  := src/aaff.c src/upkg.c src/patch.c src/lzo.c
 SRC   := src/main.c src/io.c $(CORE)
 
 CFLAGS := -std=c23 -Wall -Wextra -Wpedantic -Werror
@@ -22,7 +22,7 @@ WEB    := build/web
 EMCC   := emcc
 EMFLAGS := -O2 -sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web -sFILESYSTEM=0
 EMFLAGS += -sALLOW_MEMORY_GROWTH
-EMFLAGS += -sEXPORTED_FUNCTIONS=_baadmff_patch,_baadmff_strerror,_malloc,_free
+EMFLAGS += -sEXPORTED_FUNCTIONS=_aaff_patch,_aaff_strerror,_malloc,_free
 EMFLAGS += -sEXPORTED_RUNTIME_METHODS=HEAPU8,HEAPU32,UTF8ToString
 
 debug: CFLAGS += $(DBG)
@@ -36,7 +36,7 @@ release: $(SRC)
 
 web: $(CORE) $(wildcard web/*)
 	mkdir -p $(WEB)
-	$(EMCC) $(CFLAGS) $(EMFLAGS) -o $(WEB)/baadmff.js $(CORE)
+	$(EMCC) $(CFLAGS) $(EMFLAGS) -o $(WEB)/aaff.js $(CORE)
 	cp -r web/. $(WEB)/
 
 clean:
