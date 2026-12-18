@@ -1,0 +1,60 @@
+name: Compatibility report
+description: Tell us whether the fix works on your edition of the game
+title: "Compatibility report"
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only the Steam GOTY edition is tested so far. Reports for other stores
+        and editions are how that list grows. The tool prints the file size and
+        SHA-256 when it refuses a file; the website shows them too.
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      options:
+        - Steam
+        - GOG
+        - Epic Games Store
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition
+      description: For example "Game of the Year Edition" or "original release".
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: BmGame.u file size in bytes
+      description: Of the original, unpatched BmGame.u.
+      placeholder: "59857525"
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: BmGame.u SHA-256
+      description: Of the original, unpatched BmGame.u. The tool and the website print it.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did the fix work?
+      options:
+        - Yes, no flash anymore
+        - No, the tool refused the file
+        - Patched but the flash remains
+        - Patched but something broke
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Paste the tool's output or the website's log if it helps.
