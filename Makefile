@@ -36,7 +36,7 @@ release: $(SRC)
 
 web: $(CORE) $(wildcard web/*)
 	mkdir -p $(WEB)
-	$(EMCC) $(CFLAGS) $(EMFLAGS) -o $(WEB)/aaff.js $(CORE)
+	$(EMCC) $(CFLAGS) -Wno-error=version-check $(EMFLAGS) -o $(WEB)/aaff.js $(CORE)
 	cp -r web/. $(WEB)/
 
 clean:
