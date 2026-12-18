@@ -13,6 +13,11 @@
 /**
  * NOTE: web/app.js mirrors these values, keep them in sync
  */
+/* Where to send a file the fix refuses (GitHub issue form) */
+#define AAFF_ISSUE_URL                                                         \
+  "https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/issues/new"      \
+  "?template=compatibility-report.yml"
+
 enum aaff_status {
   AAFF_OK = 0,        // patched, *out holds the new file
   AAFF_ALREADY = 1,   // already patched, nothing to do

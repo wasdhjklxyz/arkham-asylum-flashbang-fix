@@ -12,8 +12,9 @@ const OK = 0, ALREADY = 1;
 const HELP = {
   1: 'This BmGame.u is already fixed. Nothing to do.',
   2: "That's not BmGame.u. Pick BmGame.u from BmGame\\CookedPC (step 1).",
-  3: "This isn't the Steam GOTY BmGame.u, the only version supported so far. " +
-     "If it is, open an issue and paste the log.",
+  3: "This isn't the Steam GOTY BmGame.u, the only version tested so far. " +
+     'If it is a different store or edition, please send a compatibility ' +
+     'report (link below).',
   4: 'Your BmGame.u looks modded, refusing to guess where to patch. ' +
      'Verify game files in Steam (see Undo) and try again.',
   5: 'Your BmGame.u looks damaged. Verify game files in Steam (see Undo) ' +
@@ -21,12 +22,31 @@ const HELP = {
   6: 'Your browser ran out of memory. Close some tabs and try again.',
 };
 
+const ISSUE_URL = 'https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix' +
+                  '/issues/new?template=compatibility-report.yml';
+// Statuses where the user's file is the problem: show size + hash + report link
+const REFUSED = new Set([2, 3, 4, 5]);
+
 const mod = createModule({ print: log, printErr: log });
 let url = null;
 
-function status(msg, cls = '') {
-  $('status').textContent = msg;
-  $('status').className = cls;
+// Nodes are built with textContent only: file-derived text never hits innerHTML
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs && typeof attrs === 'object' && !(attrs instanceof Node)) {
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  } else if (attrs != null) {
+    kids.unshift(attrs);
+  }
+  n.append(...kids);
+  return n;
+}
+
+function status(msg, cls = '', details = []) {
+  const s = $('status');
+  s.replaceChildren(msg);
+  for (const d of details) s.append(el('br'), d);
+  s.className = cls;
 }
 
 async function fix(file) {
@@ -50,10 +70,10 @@ async function fix(file) {
   m.HEAPU8.set(data, inp);
 
   const s = m._aaff_patch(inp, data.length, slots, slots + 4);
-  m._free(inp);
   log(`status: ${s} (${m.UTF8ToString(m._aaff_strerror(s))})`);
 
   if (s === OK) {
+    m._free(inp);
     // HEAP* views are replaced on memory growth, read them after the call
     const out = m.HEAPU32[slots >> 2], len = m.HEAPU32[(slots >> 2) + 1];
     url = URL.createObjectURL(new Blob([m.HEAPU8.subarray(out, out + len)]));
@@ -61,10 +81,24 @@ async function fix(file) {
     $('save').href = url;
     $('done').hidden = false;
     status('Done! Download it and follow step 3.', 'ok');
+  } else if (REFUSED.has(s)) {
+    const hex = m._malloc(65);
+    if (hex) m._aaff_sha256_hex(inp, data.length, hex);
+    const sha = hex ? m.UTF8ToString(hex) : 'unavailable';
+    m._free(hex);
+    log(`file size: ${file.size} bytes`);
+    log(`sha256: ${sha}`);
+    status(HELP[s], 'bad', [
+      `File size: ${file.size} bytes`,
+      el('span', 'SHA-256: ', el('code', sha)),
+      el('a', { href: ISSUE_URL, target: '_blank', rel: 'noopener' },
+         'Open a Compatibility report'),
+    ]);
   } else {
     status(HELP[s] ?? 'Something went wrong. Open an issue and paste the log.',
            s === ALREADY ? 'ok' : 'bad');
   }
+  if (s !== OK) m._free(inp);
   m._free(slots);
 }
 

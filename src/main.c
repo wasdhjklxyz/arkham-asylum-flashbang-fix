@@ -13,6 +13,7 @@
 #include "aaff.h"
 #include "debug.h"
 #include "io.h"
+#include "sha256.h"
 
 #define BAK_SUFFIX ".bak"
 
@@ -47,6 +48,16 @@ int main(int argc, char **argv) {
   }
   if (s != AAFF_OK) {
     ERR("%s: %s", path, aaff_strerror(s));
+    if (s == AAFF_NOTPKG || s == AAFF_WRONGFILE || s == AAFF_AMBIGUOUS ||
+        s == AAFF_CORRUPT) {
+      char hex[65];
+      aaff_sha256_hex(in.pa, in.len, hex);
+      ERR("file size: %zu bytes", in.len);
+      ERR("sha256: %s", hex);
+      ERR("this fix is only tested on Steam GOTY. If this is a different "
+          "store/edition, please open a \"Compatibility report\": %s",
+          AAFF_ISSUE_URL);
+    }
     goto out;
   }
 
