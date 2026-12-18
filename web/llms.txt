@@ -1,0 +1,23 @@
+# Batman: Arkham Asylum Flashbang Fix (aaff)
+
+> Free tool that removes the bright white screen flash when you toggle detective mode (or use scan mode) in Batman: Arkham Asylum Game of the Year Edition on PC. It patches one function in the game's BmGame.u file. It runs in your browser (WebAssembly), nothing is uploaded, and the original file is kept as BmGame.u.bak so it is easy to undo. Only the Steam GOTY Edition is tested. Anything else, including GOG and Epic, is untested.
+
+Facts:
+- Problem: switching detective mode on or off makes the whole screen flash white. Scan mode flashes the same way. Some players call it the "flashbang".
+- Fix: RViewPostProcess.SetValForScalarTwo(float Val) normally does ScalarTwoVal = Val. The patch changes that one assignment to ScalarTwoVal = 0.0 (5 bytes of UnrealScript bytecode in BmGame.u). Nothing else is changed.
+- Use: open https://arkhamasylumflashbangfix.com/, drag BmGame.u (Steam: Browse local files, BmGame, CookedPC) onto the page, download the fixed file, rename the original to BmGame.u.bak and put the download in CookedPC as BmGame.u.
+- Undo: delete the fixed BmGame.u and rename BmGame.u.bak back to BmGame.u, or use Steam's Verify integrity of game files (which also removes the fix).
+- File size: the fixed BmGame.u is stored uncompressed (about 100 MB, the original is about 60 MB). This is expected.
+- Safety: the fixer refuses any file it does not recognize (it needs Unreal package version 576 and exactly one matching function body), so the worst case is an error message. On refusal it shows the file size and SHA-256.
+- Not medical advice: this removes one visual effect only. It is not a guarantee of safety for people who are sensitive to flashing light.
+- Also available as a command-line tool: build the repository and run ./aaff path/to/BmGame.u (it keeps a BmGame.u.bak).
+- License: GPL-2.0. Not affiliated with Rocksteady or Warner Bros.
+
+## Main pages
+- [Batman: Arkham Asylum Detective Mode White Flash Fix](https://arkhamasylumflashbangfix.com/): the fixer, instructions, what is supported, undo and FAQ
+- [Source code and README](https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix): C source, CLI, web build
+- [PCGamingWiki: Batman: Arkham Asylum](https://www.pcgamingwiki.com/wiki/Batman:_Arkham_Asylum): the game's page on PCGamingWiki
+
+## Optional
+- [Compatibility report](https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/issues/new?template=compatibility-report.yml): tell us if it worked on a non-Steam version or edition
+- [Bug reports](https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/issues)
