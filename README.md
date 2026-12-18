@@ -3,6 +3,12 @@
 Toggling detective mode flashbangs you (formerly known as baadmff). This
 removes the flash (which makes the game playable imo).
 
+Fixes the bright white screen flash when you toggle detective mode (or use scan
+mode) in Batman: Arkham Asylum Game of the Year Edition on PC. It patches one
+function in `BmGame.u`, runs in your browser or as a small CLI (`aaff`), keeps a
+`BmGame.u.bak` backup, and is easy to undo. Tested on the Steam GOTY Edition
+only. Not medical advice: it removes this one effect and nothing else.
+
 | Before | After |
 | --- | --- |
 | ![before: screen flashes white entering detective mode](docs/before.gif) | ![after: straight into detective mode, no flash](docs/after.gif) |
