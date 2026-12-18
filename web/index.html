@@ -25,6 +25,68 @@
 <meta name="twitter:image:alt" content="Split screen: detective mode flashing white before the fix, clean blue after">
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Batman: Arkham Asylum Flashbang Fix",
+  "alternateName": ["aaff", "Batman: Arkham Asylum Detective Mode White Flash Fix"],
+  "description": "Removes the white flash when toggling detective mode or scanning in Batman: Arkham Asylum Game of the Year Edition on PC. Patches BmGame.u in your browser.",
+  "url": "https://arkhamasylumflashbangfix.com/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in a web browser, patches a Windows game file)",
+  "browserRequirements": "Requires a modern browser with WebAssembly",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+  "image": "https://arkhamasylumflashbangfix.com/og.png",
+  "sameAs": ["https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix"],
+  "author": { "@type": "Person", "name": "uiop", "url": "https://github.com/wasdhjklxyz" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I fix the white flash in Batman: Arkham Asylum detective mode?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open this page, drag BmGame.u from BmGame\\CookedPC onto it, download the fixed file and put it back in CookedPC as BmGame.u. Keep the original as BmGame.u.bak." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe? Does it upload my files?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nothing is uploaded. The patch runs inside your browser and you get the file back as a download. The fixer refuses files it doesn't recognize instead of guessing, and you keep the original as BmGame.u.bak." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which versions of Batman: Arkham Asylum does it work with?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Steam GOTY Edition is tested. Anything else, including the GOG and Epic Games Store releases, is untested." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the fixed BmGame.u bigger?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The original is compressed (about 60 MB). The fixed one is stored uncompressed (about 100 MB). The game loads both just fine." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on Steam Deck or Linux?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The steps are the same. You can also build the command-line tool and run ./aaff path/to/BmGame.u, which keeps a BmGame.u.bak for you." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it change anything besides the detective mode flash?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Scan mode used the same flash, so that is gone too. Nothing else has been noticed so far." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I undo the fix?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Delete the fixed BmGame.u and rename BmGame.u.bak back to BmGame.u. Verifying game files in Steam also restores the original, so run the fixer again afterwards." }
+    }
+  ]
+}
+</script>
 <style>
 @font-face {
   font-family: "Space Grotesk";
@@ -45,6 +107,8 @@ h1 { font-size: 1.65rem; font-weight: 600; color: var(--hi); margin: 0 0 1rem; }
 h2 { font-size: 1.15rem; font-weight: 600; color: var(--hi);
      margin: 2.5rem 0 .5rem; padding-bottom: .25rem;
      border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--hi);
+     margin: 1.5rem 0 .25rem; }
 p, ol { margin: .5rem 0; }
 b { color: var(--hi); font-weight: 600; }
 code { font-size: .9em; overflow-wrap: anywhere; }
@@ -92,7 +156,8 @@ footer { margin-top: 3rem; padding-top: 1rem; font-size: .85rem;
 </style>
 </head>
 <body>
-<h1>Batman: Arkham Asylum Flashbang Fix</h1>
+<main>
+<h1>Batman: Arkham Asylum Detective Mode White Flash Fix</h1>
 
 <figure id="cmp">
   <div class="frame">
@@ -108,7 +173,8 @@ footer { margin-top: 3rem; padding-top: 1rem; font-size: .85rem;
 <p>Stops the blinding white flash every time you toggle detective mode in
 <i>Batman: Arkham Asylum</i>. Nothing else changes.</p>
 
-<h2>1. Find your BmGame.u</h2>
+<h2>Fix it in three steps</h2>
+<h3>1. Find your BmGame.u</h3>
 <ol>
   <li>In Steam, right-click <b>Batman: Arkham Asylum GOTY Edition</b> &rarr;
       <b>Manage</b> &rarr; <b>Browse local files</b>.</li>
@@ -117,7 +183,7 @@ footer { margin-top: 3rem; padding-top: 1rem; font-size: .85rem;
 </ol>
 <p class="dim">Usually <code>C:\Program Files (x86)\Steam\steamapps\common\Batman Arkham Asylum GOTY\BmGame\CookedPC\BmGame.u</code></p>
 
-<h2>2. Drop it here</h2>
+<h3>2. Drop it here</h3>
 <label id="drop">
   <input id="file" type="file">
   Drag <b>BmGame.u</b> here, or click to choose it
@@ -125,7 +191,7 @@ footer { margin-top: 3rem; padding-top: 1rem; font-size: .85rem;
 <p id="status" role="status"></p>
 
 <section id="done" hidden>
-  <h2>3. Put it in the game</h2>
+  <h3>3. Put it in the game</h3>
   <p><a id="save" download="BmGame.u">Download fixed BmGame.u</a></p>
   <ol>
     <li>Close the game if it's running.</li>
@@ -140,16 +206,69 @@ footer { margin-top: 3rem; padding-top: 1rem; font-size: .85rem;
   it's stored uncompressed now.</p>
 </section>
 
-<h2>Undo</h2>
+<details>
+  <summary>Log</summary>
+  <pre id="log"></pre>
+</details>
+
+<h2>What is the white flash in Arkham Asylum?</h2>
+<p>In the PC version of <i>Batman: Arkham Asylum</i>, switching detective mode
+on or off makes the whole screen flash bright white for a moment. Scan mode
+flashes the same way. Some players call it the flashbang. The game drives it
+from one UnrealScript function inside <code>BmGame.u</code>.</p>
+
+<h2>Who is this for?</h2>
+<p>PC players of <i>Batman: Arkham Asylum</i> Game of the Year Edition who
+find that flash uncomfortable and want detective mode without it. If you are
+sensitive to bright or flashing light, this removes this one effect only. It
+is a game file tweak, not medical advice, and everything else in the game is
+unchanged, so ask your doctor what is right for you.</p>
+
+<h2>What does the fix do?</h2>
+<p>Detective mode fades the flash in and out through
+<code>RViewPostProcess.SetValForScalarTwo(float Val)</code>, which just does
+<code>ScalarTwoVal = Val</code>. The fix rewrites that one UnrealScript
+assignment to <code>ScalarTwoVal = 0.0</code>. It is 5 bytes of bytecode in
+<code>BmGame.u</code>, and nothing else is touched.</p>
+<p>The patch runs in your browser (WebAssembly). Nothing is uploaded. You get
+the fixed file back as a download. Read the code or build it yourself:
+<a href="https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix">aaff source code on GitHub</a>
+(GPL-2.0).</p>
+
+<h2>What is supported?</h2>
+<p>Tested: <b>Steam, Batman: Arkham Asylum Game of the Year Edition</b>.
+Anything else is untested. The fixer only accepts a <code>BmGame.u</code> it
+recognizes and refuses everything else instead of guessing, so the worst case
+is an error message. When it refuses a file, this page shows the file size and
+SHA-256.</p>
+<p>Tried another store or edition?
+<a href="https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/issues/new?template=compatibility-report.yml">Open a compatibility report</a>
+or <a href="https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/issues">a bug on GitHub</a>
+and say what happened. The game is also covered on
+<a href="https://www.pcgamingwiki.com/wiki/Batman:_Arkham_Asylum">PCGamingWiki: Batman: Arkham Asylum</a>.</p>
+
+<h2>How to undo the fix</h2>
 <p>Delete the fixed <b>BmGame.u</b> and rename <b>BmGame.u.bak</b> back to
 <b>BmGame.u</b>. Or in Steam: <b>Properties</b> &rarr; <b>Installed Files</b>
 &rarr; <b>Verify integrity of game files</b>. Heads up, verifying also undoes
 the fix if you run it later.</p>
 
-<details>
-  <summary>Log</summary>
-  <pre id="log"></pre>
-</details>
+<h2>FAQ</h2>
+<h3>How do I fix the white flash in Batman: Arkham Asylum detective mode?</h3>
+<p>Open this page, drag BmGame.u from BmGame\CookedPC onto it, download the fixed file and put it back in CookedPC as BmGame.u. Keep the original as BmGame.u.bak.</p>
+<h3>Is it safe? Does it upload my files?</h3>
+<p>Nothing is uploaded. The patch runs inside your browser and you get the file back as a download. The fixer refuses files it doesn't recognize instead of guessing, and you keep the original as BmGame.u.bak.</p>
+<h3>Which versions of Batman: Arkham Asylum does it work with?</h3>
+<p>The Steam GOTY Edition is tested. Anything else, including the GOG and Epic Games Store releases, is untested.</p>
+<h3>Why is the fixed BmGame.u bigger?</h3>
+<p>The original is compressed (about 60 MB). The fixed one is stored uncompressed (about 100 MB). The game loads both just fine.</p>
+<h3>Does it work on Steam Deck or Linux?</h3>
+<p>The steps are the same. You can also build the command-line tool and run ./aaff path/to/BmGame.u, which keeps a BmGame.u.bak for you.</p>
+<h3>Does it change anything besides the detective mode flash?</h3>
+<p>Scan mode used the same flash, so that is gone too. Nothing else has been noticed so far.</p>
+<h3>How do I undo the fix?</h3>
+<p>Delete the fixed BmGame.u and rename BmGame.u.bak back to BmGame.u. Verifying game files in Steam also restores the original, so run the fixer again afterwards.</p>
+</main>
 
 <footer class="dim">
   Only the Steam GOTY Edition is tested. Another store or edition?
