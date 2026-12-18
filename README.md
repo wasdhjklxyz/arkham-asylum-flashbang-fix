@@ -31,7 +31,10 @@ just run it again if that happens.
 
 **Which versions work?** The Steam GOTY Edition. Anything else is untested.
 The fixer refuses files it doesn't recognize instead of guessing, so the worst
-case is an error message, not a broken game.
+case is an error message, not a broken game. If you try another store or
+edition, the fixer shows the file size and SHA-256 when it refuses; please send
+a [compatibility
+report](https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/issues/new?template=compatibility-report.yml).
 
 **Why is the new file bigger?** The original is compressed (~60 MB). The fixed
 one is stored uncompressed (~100 MB). The game loads both just fine.
