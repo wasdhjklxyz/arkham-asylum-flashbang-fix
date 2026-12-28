@@ -1,6 +1,7 @@
 *.u
 *.u.bak
 aaff
+*.elf
 compile_commands.json
 build/
 result

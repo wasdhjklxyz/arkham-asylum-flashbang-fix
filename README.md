@@ -6,8 +6,9 @@ removes the flash (which makes the game playable imo).
 Fixes the bright white screen flash when you toggle detective mode (or use scan
 mode) in Batman: Arkham Asylum Game of the Year Edition on PC. It patches one
 function in `BmGame.u`, runs in your browser or as a small CLI (`aaff`), keeps a
-`BmGame.u.bak` backup, and is easy to undo. Tested on the Steam GOTY Edition
-only. Not medical advice: it removes this one effect and nothing else.
+`BmGame.u.bak` backup, and is easy to undo. On PC it is tested on the Steam GOTY
+Edition only. There is also a [payload for jailbroken PS5s](#ps5) running Return
+to Arkham. Not medical advice: it removes this one effect and nothing else.
 
 | Before | After |
 | --- | --- |
@@ -33,9 +34,25 @@ Delete the fixed **BmGame.u** and rename **BmGame.u.bak** back to
 **Verify integrity of game files**. Verifying later undoes the fix too, so
 just run it again if that happens.
 
+## PS5
+
+For Batman: Return to Arkham - Arkham Asylum (the PS4 version) on a jailbroken
+PS5. Tested on the US version, `CUSA04601` 01.02, on firmware 14.40.
+Other regions and versions are untested. If it doesn't find exactly one match,
+it changes nothing.
+
+1. Download **flashfix.elf** from the [PS5
+   release](https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/releases/tag/ps5-v1.0.0).
+2. Start the game and load into a map.
+3. Send the file to your ELF loader, e.g. `nc -w 60 <PS5 IP> 9021 < flashfix.elf`.
+   It prints `OK flash removed` when it worked.
+
+It only changes the running game's memory, so send it again each time you start
+the game. Closing the game undoes it.
+
 ## FAQ
 
-**Which versions work?** The Steam GOTY Edition. Anything else is untested.
+**Which versions work?** On PC, the Steam GOTY Edition. Anything else is untested.
 The fixer refuses files it doesn't recognize instead of guessing, so the worst
 case is an error message, not a broken game. If you try another store or
 edition, the fixer shows the file size and SHA-256 when it refuses; please send
@@ -68,6 +85,10 @@ To get there, the fixer:
 3. Finds the 18-byte function body (exactly one match, or it refuses), patches
    it, and writes the package back uncompressed
 
+On PS5 the script is already loaded, with 8-byte pointers instead of the PC
+file's object numbers. `ps5/flashfix.c` finds the function by the shape of its
+class and makes the same change in memory.
+
 ## Build
 
 ```sh
@@ -77,11 +98,15 @@ make debug      # ASan + UBSan, verbose logs
 make web        # build/web, the site
 ```
 
+The PS5 payload builds with `make -C ps5` and the [PS5 payload
+SDK](https://github.com/ps5-payload-dev/sdk).
+
 The site is built by CI from the tagged source (`nix build .#web`), and the
 deploy log prints each file's sha256. Build it yourself and compare.
 
 ## License
 
 GPL-2.0. Uses [miniLZO](http://www.oberhumer.com/opensource/lzo/)
-(GPL-2.0+, Markus F.X.J. Oberhumer). Not affiliated with Rocksteady or Warner
+(GPL-2.0+, Markus F.X.J. Oberhumer). The PS5 payload in `ps5/` is
+GPL-3.0-or-later, like the SDK it links. Not affiliated with Rocksteady or Warner
 Bros.
