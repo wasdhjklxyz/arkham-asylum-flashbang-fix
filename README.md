@@ -36,19 +36,21 @@ just run it again if that happens.
 
 ## PS5
 
-For Batman: Return to Arkham - Arkham Asylum (the PS4 version) on a jailbroken
-PS5. Tested on the US version, `CUSA04601` 01.02, on firmware 14.40.
-Other regions and versions are untested. If it doesn't find exactly one match,
-it changes nothing.
+Playing **Batman: Return to Arkham** (Arkham Asylum or Arkham City) on a
+jailbroken PS5? Use **[Arkham Tuner](https://github.com/wasdhjklxyz/arkham-tuner)**:
+it includes the same in-memory detective-mode flash fix for Arkham Asylum, plus
+a 60/120 FPS switch for both games, a phone-friendly control page and an
+optional PS5 home-screen shortcut. Download the payload from the [Arkham Tuner
+releases](https://github.com/wasdhjklxyz/arkham-tuner/releases/latest) and follow
+its README.
 
-1. Download **flashfix.elf** from the [PS5
-   release](https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/releases/tag/ps5-v1.0.0).
-2. Start the game and load into a map.
-3. Send the file to your ELF loader, e.g. `nc -w 60 <PS5 IP> 9021 < flashfix.elf`.
-   It prints `OK flash removed` when it worked.
+Supported there: firmware 14.40, Arkham Asylum US `CUSA04601` 01.02 and Arkham
+City US `CUSA04516` 01.03; other regions and versions are untested. Nothing is
+written to game files; closing the game undoes the patches.
 
-It only changes the running game's memory, so send it again each time you start
-the game. Closing the game undoes it.
+The old standalone `flashfix.elf` payload
+([`ps5-v1.0.0`](https://github.com/wasdhjklxyz/arkham-asylum-flashbang-fix/releases/tag/ps5-v1.0.0))
+is superseded by Arkham Tuner.
 
 ## FAQ
 

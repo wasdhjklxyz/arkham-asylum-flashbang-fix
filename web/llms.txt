@@ -11,6 +11,7 @@ Facts:
 - Safety: the fixer refuses any file it does not recognize (it needs Unreal package version 576 and exactly one matching function body), so the worst case is an error message. On refusal it shows the file size and SHA-256.
 - Not medical advice: this removes one visual effect only. It is not a guarantee of safety for people who are sensitive to flashing light.
 - Also available as a command-line tool: build the repository and run ./aaff path/to/BmGame.u (it keeps a BmGame.u.bak).
+- PS5 version: on a jailbroken PS5, Arkham Tuner covers Batman: Return to Arkham (Arkham Asylum CUSA04601 01.02 and Arkham City CUSA04516 01.03) on firmware 14.40, with the same detective-mode flash fix plus 60/120 FPS switching. Source and releases: https://github.com/wasdhjklxyz/arkham-tuner
 - License: GPL-2.0. Not affiliated with Rocksteady or Warner Bros.
 
 ## Main pages
